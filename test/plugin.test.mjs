@@ -119,17 +119,19 @@ test("config hook declares provider with catalog; ??= preserves user config", as
   assert.ok(provider);
   assert.equal(provider.npm, "@ai-sdk/openai-compatible");
   const models = provider.models;
-  for (const id of ["hy4-flash", "hy3", "hy4", "hy4-preview", "deepseek-v4.1-flash", "deepseek-v4.1-flash-1017"]) {
+  for (const id of ["hy4-flash", "hy3", "hy4", "hy4-preview", "deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4-pro-0813"]) {
     assert.ok(models[id], `catalog must contain ${id}`);
   }
   assert.ok(!models["hy4"].disabled, "hy4 is enabled in the 2026-11-23 refresh");
   assert.ok(!models["deepseek-v4.1-flash-1017"].disabled, "verified 1017 must be enabled by default");
   assert.ok(!models["hy3"].disabled && !models["hy4-preview"].disabled && !models["deepseek-v4.1-flash"].disabled);
   assert.equal(models["deepseek-v4.1-flash-1017"].name, "DeepSeek V4.1 Flash 1017");
+  assert.equal(models["deepseek-v4-pro-0813"].name, "DeepSeek V4 Pro 0813");
   assert.equal(models["hy3"].tool_call, true);
-  // Image input per the official model list: every model but hy3.
+  // Image input per the official model list: hy3 and deepseek-v4-pro-0813 are text-only.
   for (const [id, model] of Object.entries(models)) {
-    assert.deepEqual(model.modalities, { input: id === "hy3" ? ["text"] : ["text", "image"], output: ["text"] }, id);
+    const textOnly = new Set(["hy3", "deepseek-v4-pro-0813"]);
+    assert.deepEqual(model.modalities, { input: textOnly.has(id) ? ["text"] : ["text", "image"], output: ["text"] }, id);
   }
 
   // Second run must not overwrite user config.
@@ -151,6 +153,7 @@ test("catalog contexts match the documented model table", async () => {
     "hy4-preview": 1_000_000,
     "deepseek-v4.1-flash": 1_000_000,
     "deepseek-v4.1-flash-1017": 1_000_000,
+    "deepseek-v4-pro-0813": 1_000_000,
   };
   for (const [id, context] of Object.entries(expected)) {
     assert.equal(models[id].limit.context, context, `catalog context of ${id} must match the README table`);

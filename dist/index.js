@@ -63,6 +63,7 @@ const MODEL_CATALOG = {
     "hy3": { name: "Hunyuan 3", context: 262_144, output: 16_384, verified: true, image: false },
     "deepseek-v4.1-flash": { name: "DeepSeek V4.1 Flash", context: 1_000_000, output: 16_384, verified: true, image: true },
     "deepseek-v4.1-flash-1017": { name: "DeepSeek V4.1 Flash 1017", context: 1_000_000, output: 16_384, verified: true, image: true },
+    "deepseek-v4-pro-0813": { name: "DeepSeek V4 Pro 0813", context: 1_000_000, output: 16_384, verified: true, image: false },
 };
 /** Host-facing model entry. `modalities` tells the gateway and its agents
  * which models can be sent images. */
